@@ -65,12 +65,12 @@ int main(int argc, char *argv[])
 
     // add modules here with application.createModule<...>(...)
     // the one below is just an example
-    application.createModule<MGauge::Unit>("gauge");
+    application.createModule<MGauge::Random>("gauge");
     MGauge::APE_SmearingPar APE_par;
 
     APE_par.gauge = "gauge";
-    APE_par.steps = 100;
-    APE_par.alpha = 0.01;
+    APE_par.steps = 50;
+    APE_par.alpha = 0.4;
 
     application.createModule<MGauge::APE_Smearing>("ape_smear", APE_par);
 

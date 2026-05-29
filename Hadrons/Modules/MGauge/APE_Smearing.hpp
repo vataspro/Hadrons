@@ -84,10 +84,12 @@ void TAPE_Smearing<GImpl>::execute(void)
     auto &Usmr = envGet(GaugeField, getName());
 
     double a = par().alpha / 6.;
-    std::vector<double> rho = {0, 0, 0, 0,
-                               0, 0, a, a,
-                               0, a, 0, a,
-                               0, a, a, 0};
+
+    // Spatial smearing
+    std::vector<double> rho = {0, a, a, 0,
+                               a, 0, a, 0,
+                               a, a, 0, 0,
+                               0, 0, 0, 0};
 
     Smear_APE<GImpl> smearer(rho);
 
